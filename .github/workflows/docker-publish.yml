@@ -27,5 +27,5 @@ jobs:
           context: .
           push: true
           tags: |
-            crpi-418q30hy4o21n0e3.cn-shanghai.personal.cr.aliyuncs.com/tanggc511/devops-docker-demo:latest
-            crpi-418q30hy4o21n0e3.cn-shanghai.personal.cr.aliyuncs.com/tanggc511/devops-docker-demo:${{ github.sha }}
+            crpi-6h92fq9lqjj30b2l.cn-hongkong.personal.cr.aliyuncs.com/tanggc511/devops-docker-demo:latest
+            crpi-6h92fq9lqjj30b2l.cn-hongkong.personal.cr.aliyuncs.com/tanggc511/devops-docker-demo:${{ github.sha }}
