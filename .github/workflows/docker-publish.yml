@@ -1,38 +1,31 @@
-name: Build and Push Docker Image
+name: Build and Push Docker Image to Aliyun ACR
 
-# 触发条件：每次推送到 main 分支时自动执行
 on:
   push:
     branches: [ "main" ]
 
-# 关键配置：赋予内置 GITHUB_TOKEN 写入 Packages（GHCR）的权限
 permissions:
   contents: read
-  packages: write
 
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
     steps:
-      # 1. 拉取仓库代码
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. 登录 GitHub Container Registry (ghcr.io)
-      - name: Log in to GHCR
+      - name: Log in to Aliyun ACR
         uses: docker/login-action@v3
         with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          registry: crpi-418q30hy4o21n0e3.cn-shanghai.personal.cr.aliyuncs.com
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
 
-      # 3. 构建并推送镜像
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          # 镜像名必须全部小写，这里同时打上 latest 和 commit 短哈希两个标签
           tags: |
-            ghcr.io/${{ github.repository_owner }}/devops-docker-demo:latest
-            ghcr.io/${{ github.repository_owner }}/devops-docker-demo:${{ github.sha }}
+            crpi-418q30hy4o21n0e3.cn-shanghai.personal.cr.aliyuncs.com/tanggc0511/devops-docker-demo:latest
+            crpi-418q30hy4o21n0e3.cn-shanghai.personal.cr.aliyuncs.com/tanggc0511/devops-docker-demo:${{ github.sha }}
